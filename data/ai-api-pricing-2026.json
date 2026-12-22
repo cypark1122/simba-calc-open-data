@@ -1,0 +1,173 @@
+{
+  "dataset": "simba-calc-open-data/ai-api-pricing",
+  "version": "2026-12-22",
+  "as_of": "2026-12-22",
+  "list_prices_read_on": "2026-12-16",
+  "currency": "USD",
+  "price_unit": "USD per 1,000,000 tokens",
+  "price_type": "standard (non-batch) list prices",
+  "billing_model": {
+    "formula": "monthly_usd = ((input_tokens * (1 - cache_hit_rate) * input_per_million) + (input_tokens * cache_hit_rate * cached_input_per_million) + (output_tokens * output_per_million)) / 1000000 * (0.5 if batch else 1)",
+    "prompt_caching": "Cached input tokens are billed at cached_input_per_million; the remaining input tokens are billed at input_per_million. Cache-hit rate is the share of input tokens read from cache.",
+    "batch_api": "Batch input and output are 50% off the standard rates for every model listed.",
+    "not_modelled": "Cache writes (Anthropic 5-minute writes 1.25x input, 1-hour writes 2x; OpenAI bills longer-lived writes separately), taxes, and negotiated or volume discounts."
+  },
+  "tier_note": "Tier is Simba Calc's own grouping (Frontier / Tier 2 / Tier 3 / Economy), not a vendor tier name.",
+  "providers": [
+    {
+      "id": "openai",
+      "name": "OpenAI"
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic"
+    },
+    {
+      "id": "google",
+      "name": "Google"
+    }
+  ],
+  "models": [
+    {
+      "id": "astra",
+      "provider": "OpenAI",
+      "tier": "Frontier",
+      "model": "GPT-6.3 Astra",
+      "input_per_million": 8.0,
+      "cached_input_per_million": 0.4,
+      "output_per_million": 40.0
+    },
+    {
+      "id": "sol",
+      "provider": "OpenAI",
+      "tier": "Tier 2",
+      "model": "GPT-6.2 Sol",
+      "input_per_million": 2.0,
+      "cached_input_per_million": 0.1,
+      "output_per_million": 10.0
+    },
+    {
+      "id": "terra",
+      "provider": "OpenAI",
+      "tier": "Tier 3",
+      "model": "GPT-6.1 Terra",
+      "input_per_million": 1.0,
+      "cached_input_per_million": 0.05,
+      "output_per_million": 5.0
+    },
+    {
+      "id": "luna",
+      "provider": "OpenAI",
+      "tier": "Economy",
+      "model": "GPT-6 Luna",
+      "input_per_million": 0.1,
+      "cached_input_per_million": 0.01,
+      "output_per_million": 0.5
+    },
+    {
+      "id": "fable",
+      "provider": "Anthropic",
+      "tier": "Frontier",
+      "model": "Claude Fable 5.2",
+      "input_per_million": 8.0,
+      "cached_input_per_million": 0.2,
+      "output_per_million": 40.0
+    },
+    {
+      "id": "opus55",
+      "provider": "Anthropic",
+      "tier": "Tier 2",
+      "model": "Claude Opus 5.5",
+      "input_per_million": 4.0,
+      "cached_input_per_million": 0.2,
+      "output_per_million": 20.0
+    },
+    {
+      "id": "sonnet55",
+      "provider": "Anthropic",
+      "tier": "Tier 3",
+      "model": "Claude Sonnet 5.5",
+      "input_per_million": 2.0,
+      "cached_input_per_million": 0.1,
+      "output_per_million": 10.0
+    },
+    {
+      "id": "haiku55",
+      "provider": "Anthropic",
+      "tier": "Economy",
+      "model": "Claude Haiku 5.5",
+      "input_per_million": 0.1,
+      "cached_input_per_million": 0.01,
+      "output_per_million": 0.5
+    },
+    {
+      "id": "carbon",
+      "provider": "Google",
+      "tier": "Frontier",
+      "model": "Gemini 4 Carbon",
+      "input_per_million": 4.0,
+      "cached_input_per_million": 0.2,
+      "output_per_million": 20.0
+    },
+    {
+      "id": "neon",
+      "provider": "Google",
+      "tier": "Tier 2",
+      "model": "Gemini 4 Neon",
+      "input_per_million": 3.0,
+      "cached_input_per_million": 0.15,
+      "output_per_million": 15.0
+    },
+    {
+      "id": "hydrogen",
+      "provider": "Google",
+      "tier": "Tier 3",
+      "model": "Gemini 4 Hydrogen",
+      "input_per_million": 1.5,
+      "cached_input_per_million": 0.075,
+      "output_per_million": 7.5
+    },
+    {
+      "id": "flashlite",
+      "provider": "Google",
+      "tier": "Economy",
+      "model": "Gemini 3.5 Flash-Lite",
+      "input_per_million": 0.3,
+      "cached_input_per_million": 0.03,
+      "output_per_million": 2.5
+    }
+  ],
+  "notes": [
+    "Claude Haiku 5.5 charges $0.10 input / $0.50 output only up to 100k-token prompts.",
+    "Claude 4.7 and later models tokenize the same text into roughly 30% more tokens than earlier models, which changes the effective cost per word.",
+    "Prices were read from the vendor pricing pages on 2026-12-16; the calculator page was last updated 2026-12-22. Always re-check the vendor page before committing to a budget."
+  ],
+  "announced_changes": [
+    {
+      "vendor": "Google",
+      "change": "Gemini 3.8 Flash doubles from $0.75 / $3.75 to $1.50 / $7.50 per 1M tokens (input / output).",
+      "effective": "2027-01-01"
+    },
+    {
+      "vendor": "Google",
+      "change": "Gemini 4 cache writes will cost 1.25x the input rate.",
+      "effective": "2027-01-12"
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenAI API pricing page (official)",
+      "read_on": "2026-12-16"
+    },
+    {
+      "name": "Anthropic (Claude) API pricing page (official)",
+      "read_on": "2026-12-16"
+    },
+    {
+      "name": "Google Gemini API pricing page (official)",
+      "read_on": "2026-12-16"
+    }
+  ],
+  "calculator": "https://calc.simbacalc.com/#ai",
+  "license": "MIT"
+}
