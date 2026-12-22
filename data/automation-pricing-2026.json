@@ -1,0 +1,244 @@
+{
+  "dataset": "simba-calc-open-data/automation-pricing",
+  "version": "2026-12-22",
+  "as_of": "2026-12-22",
+  "list_prices_read_on": "2026-12-22",
+  "billing_basis": "annual billing, shown as monthly equivalent (monthly-billing prices are listed where published)",
+  "eur_usd_reference_rate": 1.05,
+  "billing_units": {
+    "n8n": {
+      "unit": "execution",
+      "counts": "1 execution per whole workflow run; steps and users are not metered"
+    },
+    "make": {
+      "unit": "credit",
+      "counts": "1 credit per module action, trigger module included; routers and error handlers are free. Make switched from operations to credits on 2026-08-27."
+    },
+    "zapier": {
+      "unit": "task",
+      "counts": "1 task per successful action step; triggers, filters, paths, delays and formatter steps are free (a 10-step run = 9 tasks)"
+    }
+  },
+  "platforms": {
+    "n8n": {
+      "name": "n8n Cloud",
+      "pricing_page": "https://n8n.io/pricing/",
+      "currency": "EUR",
+      "plans": [
+        {
+          "plan": "Starter",
+          "annual_monthly": 20,
+          "monthly": 24,
+          "included_executions": 2500,
+          "overage_per_1000_executions": null
+        },
+        {
+          "plan": "Pro",
+          "annual_monthly": 50,
+          "monthly": 60,
+          "included_executions": 10000,
+          "overage_per_1000_executions": null
+        },
+        {
+          "plan": "Pro 50K",
+          "annual_monthly": 120.83,
+          "monthly": 145,
+          "included_executions": 50000,
+          "overage_per_1000_executions": 2
+        },
+        {
+          "plan": "Business",
+          "annual_monthly": 667,
+          "monthly": 800,
+          "included_executions": 40000,
+          "note": "self-hosted only"
+        }
+      ],
+      "calculator_rules": {
+        "max_executions": 500000,
+        "selection": "Starter up to 2,500; Pro to 10,000; Pro 50K to 50,000; above 50,000 = Pro 50K + EUR 2 per extra 1,000 executions (checked up to 500,000).",
+        "community_edition": "n8n Community Edition is free to self-host (unmetered executions, unlimited workflows and users); server cost is separate and not included here."
+      }
+    },
+    "make": {
+      "name": "Make",
+      "pricing_page": "https://www.make.com/en/pricing",
+      "currency": "USD",
+      "free": {
+        "plan": "Free",
+        "credits": 1000,
+        "price": 0
+      },
+      "plans": [
+        {
+          "plan": "Core",
+          "annual_monthly": 12,
+          "monthly": 16,
+          "included_credits": 10000,
+          "overage_per_1000_credits": 1.2
+        },
+        {
+          "plan": "Pro",
+          "annual_monthly": 21,
+          "monthly": 28,
+          "included_credits": 10000,
+          "overage_per_1000_credits": 2.1
+        },
+        {
+          "plan": "Teams",
+          "annual_monthly": 38,
+          "monthly": 51,
+          "included_credits": 10000,
+          "overage_per_1000_credits": 3.8
+        }
+      ],
+      "calculator_rules": {
+        "core_max_credits": 300000,
+        "selection": "Free up to 1,000 credits; Core $12 + $1.20 per extra 1,000 credits up to 300,000 credits; above that, Pro $21 + $2.10 per extra 1,000 credits.",
+        "caveat": "Extra-credit cost is estimated from the published per-1,000 rate; Make's volume slider can price high volumes lower."
+      }
+    },
+    "zapier": {
+      "name": "Zapier",
+      "pricing_page": "https://zapier.com/pricing",
+      "currency": "USD",
+      "free": {
+        "plan": "Free",
+        "tasks": 100,
+        "price": 0,
+        "note": "2-step Zaps"
+      },
+      "professional_tiers": [
+        {
+          "tasks": 750,
+          "annual_monthly": 19.99
+        },
+        {
+          "tasks": 1500,
+          "annual_monthly": 39
+        },
+        {
+          "tasks": 2000,
+          "annual_monthly": 49
+        },
+        {
+          "tasks": 5000,
+          "annual_monthly": 89
+        },
+        {
+          "tasks": 10000,
+          "annual_monthly": 129
+        },
+        {
+          "tasks": 20000,
+          "annual_monthly": 189
+        },
+        {
+          "tasks": 50000,
+          "annual_monthly": 289
+        },
+        {
+          "tasks": 100000,
+          "annual_monthly": 489
+        },
+        {
+          "tasks": 200000,
+          "annual_monthly": 769
+        },
+        {
+          "tasks": 300000,
+          "annual_monthly": 1069
+        },
+        {
+          "tasks": 400000,
+          "annual_monthly": 1269
+        },
+        {
+          "tasks": 500000,
+          "annual_monthly": 1499
+        },
+        {
+          "tasks": 750000,
+          "annual_monthly": 1999
+        },
+        {
+          "tasks": 1000000,
+          "annual_monthly": 2199
+        },
+        {
+          "tasks": 1500000,
+          "annual_monthly": 2999
+        },
+        {
+          "tasks": 1750000,
+          "annual_monthly": 3199
+        },
+        {
+          "tasks": 2000000,
+          "annual_monthly": 3389
+        }
+      ],
+      "team": {
+        "plan": "Team",
+        "annual_monthly": 69,
+        "monthly": 103.5,
+        "tasks": 2000,
+        "seats": 25
+      },
+      "calculator_rules": {
+        "selection": "Free up to 100 tasks (2-step Zaps); otherwise the smallest Professional task tier that covers the month (750 to 2,000,000 tasks).",
+        "overage_policy": "Pay-per-task overage is on by default at 1.25x the annual base rate (2.5x monthly) and hard-stops at 3x the allowance."
+      }
+    }
+  },
+  "worked_example_10_step_workflow": {
+    "assumptions": "10 steps per run; n8n = 1 execution/run, Make = 10 credits/run, Zapier = 9 tasks/run; annual billing; EUR 1 = USD 1.05",
+    "rows": [
+      {
+        "runs_per_month": 1000,
+        "n8n": "EUR 20 (~$21, Starter)",
+        "make_core": "$12",
+        "zapier_professional": "$129 (10,000-task tier)"
+      },
+      {
+        "runs_per_month": 5000,
+        "n8n": "EUR 50 (~$52.50, Pro)",
+        "make_core": "~$60 (50,000 credits)",
+        "zapier_professional": "$289 (50,000-task tier)"
+      },
+      {
+        "runs_per_month": 10000,
+        "n8n": "EUR 50 (Pro)",
+        "make_core": "$120 (100,000 credits)",
+        "zapier_professional": "$489 (100,000-task tier)"
+      }
+    ]
+  },
+  "limitations": [
+    "Annual-billing monthly equivalents; taxes excluded.",
+    "n8n charges in EUR; USD figures use a fixed EUR 1 = USD 1.05 reference rate.",
+    "Self-hosted server costs (n8n Community Edition) are not included.",
+    "Make extra-credit cost uses the published per-1,000 rate; volume discounts can be lower.",
+    "Zapier prices are the US Professional tiers; seats, Team plan and add-ons are not included unless stated.",
+    "Vendor pricing changes often; re-check the pricing pages before committing."
+  ],
+  "sources": [
+    {
+      "name": "n8n pricing",
+      "url": "https://n8n.io/pricing/",
+      "read_on": "2026-12-22"
+    },
+    {
+      "name": "Make pricing",
+      "url": "https://www.make.com/en/pricing",
+      "read_on": "2026-12-22"
+    },
+    {
+      "name": "Zapier pricing",
+      "url": "https://zapier.com/pricing",
+      "read_on": "2026-12-22"
+    }
+  ],
+  "calculator": "https://calc.simbacalc.com/#auto",
+  "license": "MIT"
+}
